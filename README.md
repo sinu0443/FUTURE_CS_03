@@ -55,35 +55,36 @@ This project demonstrates a **read-only API Security Risk Assessment** performed
 
 ### 🟠 Excessive Data Exposure
 
-* Sensitive user data returned
+* Full user records (email, address, phone) returned
 * Risk: Privacy leakage
 
-### 🔴 No Rate Limiting
+### 🟠 No Per-User Access Control
 
-* Unlimited API requests allowed
-* Risk: API abuse / DoS
+* Changing the `userId` parameter returns other users' sample records
+* Risk: Unauthorized access, if this were real user data
 
-### 🔴 Authorization Issues
+### 🟡 Some Security Headers Missing
 
-* Access to other users’ data
-* Risk: Privilege escalation
+* No Strict-Transport-Security or X-Frame-Options in the tested response
+* `X-Content-Type-Options: nosniff` is present
 
-### 🟡 Missing Security Headers
+### ✅ Rate Limiting Present
 
-* Lack of protective headers
-* Risk: Increased attack surface
+* Response headers show `x-ratelimit-limit: 1000`
+* The limit was not stress-tested
 
 ---
 
 ## 📊 Severity Summary
 
-| Vulnerability        | Severity   |
-| -------------------- | ---------- |
-| No Authentication    | HIGH       |
-| Data Exposure        | MEDIUM     |
-| No Rate Limiting     | HIGH       |
-| Authorization Issues | HIGH       |
-| Missing Headers      | LOW–MEDIUM |
+| Vulnerability            | Severity   |
+| ------------------------ | ---------- |
+| No Authentication        | HIGH       |
+| Data Exposure            | MEDIUM     |
+| No Per-User Access Control | HIGH     |
+| Missing Headers          | LOW        |
+
+Severities show the impact if this were a production API.
 
 ---
 
@@ -91,7 +92,7 @@ This project demonstrates a **read-only API Security Risk Assessment** performed
 
 * Implement JWT / OAuth authentication
 * Apply role-based access control (RBAC)
-* Add rate limiting and throttling
+* Keep rate limiting and review the limit
 * Filter sensitive data in responses
 * Configure HTTP security headers
 
